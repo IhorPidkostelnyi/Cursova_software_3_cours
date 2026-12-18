@@ -1,0 +1,68 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: SLAM map
+      Enabled: true
+      Alpha: 0.85
+      Color Scheme: map
+      Topic:
+        Value: /map
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+    - Class: rviz_default_plugins/Path
+      Name: Planned path
+      Enabled: true
+      Alpha: 1
+      Color: 0; 110; 190
+      Line Style: Billboards
+      Line Width: 0.07
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0.03
+      Topic:
+        Value: /coursework/path
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+    - Class: rviz_default_plugins/LaserScan
+      Name: LiDAR
+      Enabled: true
+      Color Transformer: FlatColor
+      Color: 208; 55; 36
+      Size (Pixels): 3
+      Style: Points
+      Topic:
+        Value: /scan_filtered
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+  Enabled: true
+  Global Options:
+    Background Color: 225; 228; 232
+    Fixed Frame: map
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Map view
+      Target Frame: <Fixed Frame>
+      Angle: 0
+      Scale: 32
+      X: 4.5
+      Y: 1.5
+Window Geometry:
+  Width: 1100
+  Height: 780

@@ -1,0 +1,92 @@
+variant: 15
+route_id: R01
+offsets_m: [[4.6, 0.8], [6.4, 1.4], [8.2, 0.5], [6.4, -0.4], [4.6, -1.4]]
+planner:
+  algorithm: astar
+  heuristic: manhattan
+  neighbors: 4
+  heuristic_weight: 1.0
+  smoothing: converged
+map:
+  occupied_threshold: 65
+  unknown_policy: penalized
+  unknown_cost: 3.0
+  clearance_m: 0.5
+  control_reserve_m: 0.10
+  shadow_depth_m: 0.65
+  shadow_detection_m: 0.52
+  shadow_association_m: 0.48
+  shadow_scan_horizon_m: 3.5
+  shadow_padding_m: 0.05
+  replan_observation_s: 0.3
+  unknown_padding_m: 3.0
+  transform_drift_m: 0.05
+  transform_drift_rad: 0.01
+  recovery_max_connector_m: 0.3
+  recovery_max_search_cells: 10000
+  recovery_max_candidates: 128
+  recovery_entry_tolerance_m: 0.01
+motion:
+  max_speed_mps: 0.7
+  goal_tolerance_m: 0.20
+  waypoint_tolerance_m: 0.08
+  takeoff_height_m: 1.5
+  altitude_tolerance_m: 0.20
+  altitude_kp: 0.6
+  max_vertical_speed_mps: 0.3
+  hover_s: 3.0
+  goal_dwell_s: 1.0
+  stopped_speed_mps: 0.10
+  accel_limit_mps2: 0.4
+  braking_accel_mps2: 0.4
+  cross_track_limit_m: 0.10
+  lookahead_s: 0.8
+  turn_speed_mps: 0.15
+  rate_hz: 10.0
+safety:
+  critical_range_m: 0.40
+  ready_stable_s: 2.0
+  altitude_ground_tolerance_m: 0.35
+  guided_mode: 4
+  land_mode: 9
+  prearm_retry_s: 3.0
+  stamp_future_tolerance_s: 0.05
+  tf_future_tolerance_s: 0.5
+  forward_observation_half_angle_rad: 0.12
+  minimum_forward_observed_fraction: 0.5
+timeouts_s:
+  ready: 90.0
+  prearm: 90.0
+  service: 12.0
+  takeoff: 60.0
+  leg: 180.0
+  mission: 900.0
+  replan: 15.0
+  landing: 60.0
+  status: 3.0
+  odometry: 2.0
+  scan: 2.0
+  map: 5.0
+  tf: 2.0
+frames:
+  map: map
+  odom: odom
+  base: base_link
+  command: map
+topics:
+  odometry: /odometry
+  scan: /scan_filtered
+  map: /map
+  status: /ap/v1/status
+  cmd_vel: /ap/v1/cmd_vel
+  path: /coursework/path
+  state: /coursework/state
+services:
+  prearm: /ap/v1/prearm_check
+  mode: /ap/v1/mode_switch
+  arm: /ap/v1/arm_motors
+  takeoff: /ap/v1/experimental/takeoff
+experiment:
+  speeds_mps: [0.5, 0.7, 0.9]
+  repeats: 3
+  scenario: T2

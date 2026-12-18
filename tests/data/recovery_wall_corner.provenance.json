@@ -1,0 +1,35 @@
+{
+  "evidence_kind": "actual_ros_occupancy_grid_regression_fixture",
+  "source_session": "session_20261214T211419Z_c512a59f",
+  "source_run_id": "20261214T211440Z_4e25cab6",
+  "source_snapshot": "snapshot_0024_REPLANNING",
+  "source_message_stamp_s": 62.4,
+  "occupancy_grid_file_sha256": "38a6e764eaa8eeb3fed9460be3432a253bef299d4ac0b730b0d10ebac2c58fe9",
+  "actual_odometry_xy_m": [
+    4.664376884022389,
+    1.4123726559054635
+  ],
+  "map_from_odom_xyyaw": [
+    2.309398332289714e-14,
+    0.010000000000023768,
+    -1.344410693882026e-16
+  ],
+  "first_route_target_odometry_xy_m": [
+    4.100000000175651,
+    2.2
+  ],
+  "note": "Exact copied OccupancyGrid JSON.gz from a real failed T2, with nearest contemporaneous measured map-from-odom TF. This test is offline planning verification, not a successful flight.",
+  "source_tf_received_monotonic_s": 4328.793767513,
+  "source_tf_message_stamp_s": 62.8,
+  "source_tf_translation_m": [
+    2.309398332289714e-14,
+    0.010000000000023768,
+    0.0
+  ],
+  "source_tf_rotation_xyzw": [
+    0.0,
+    0.0,
+    -6.72205346941013e-17,
+    1.0
+  ]
+}
